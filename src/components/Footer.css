@@ -1,0 +1,142 @@
+.footer {
+  background-color: var(--primary-color);
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.footer-content {
+  padding: 4rem 0 2rem;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1.5fr;
+  gap: 3rem;
+}
+
+.footer-col h3 {
+  font-size: 1.75rem;
+  color: white;
+  margin-bottom: 1rem;
+}
+
+.footer-col h3 span {
+  color: var(--accent-color);
+  margin-left: 0.3rem;
+}
+
+.footer-col h4 {
+  font-size: 1.25rem;
+  color: white;
+  margin-bottom: 1.5rem;
+  font-weight: 600;
+}
+
+.footer-col p {
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.8);
+  margin-bottom: 1.5rem;
+}
+
+.footer-stats {
+  display: flex;
+  gap: 2rem;
+  margin-top: 2rem;
+}
+
+.footer-stats div {
+  display: flex;
+  flex-direction: column;
+}
+
+.footer-stats strong {
+  font-size: 2rem;
+  color: var(--accent-color);
+  font-family: 'Playfair Display', serif;
+  font-weight: 700;
+}
+
+.footer-stats span {
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.7);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.footer-col ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer-col ul li {
+  margin-bottom: 0.75rem;
+}
+
+.footer-col ul li a,
+.footer-col ul li {
+  color: rgba(255, 255, 255, 0.8);
+  text-decoration: none;
+  font-size: 0.95rem;
+  transition: color 0.3s ease;
+  cursor: pointer;
+}
+
+.footer-col ul li a:hover {
+  color: var(--accent-color);
+}
+
+.footer-contact li {
+  margin-bottom: 1.25rem;
+}
+
+.footer-contact strong {
+  color: white;
+  font-weight: 600;
+}
+
+.footer-contact a {
+  display: inline-block;
+  margin-top: 0.25rem;
+}
+
+.footer-bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 2rem 0;
+}
+
+.footer-bottom-content {
+  text-align: center;
+}
+
+.footer-bottom-content p {
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.7);
+  margin: 0.5rem 0;
+}
+
+@media (max-width: 1024px) {
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .footer-content {
+    padding: 3rem 0 1.5rem;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
+  .footer-stats {
+    gap: 3rem;
+  }
+
+  .footer-bottom {
+    padding: 1.5rem 0;
+  }
+}
