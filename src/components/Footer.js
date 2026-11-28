@@ -1,9 +1,26 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link } from 'react-scroll';
 import './Footer.css';
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
+  const [visitorCount, setVisitorCount] = useState(0);
+
+  useEffect(() => {
+    // Get current visitor count from localStorage
+    const currentCount = parseInt(localStorage.getItem('visitorCount') || '0', 10);
+    const hasVisited = sessionStorage.getItem('hasVisited');
+
+    // Only increment if this is a new session
+    if (!hasVisited) {
+      const newCount = currentCount + 1;
+      localStorage.setItem('visitorCount', newCount.toString());
+      sessionStorage.setItem('hasVisited', 'true');
+      setVisitorCount(newCount);
+    } else {
+      setVisitorCount(currentCount);
+    }
+  }, []);
 
   return (
     <footer className="footer">
@@ -97,6 +114,9 @@ const Footer = () => {
           <div className="footer-bottom-content">
             <p>&copy; {currentYear} Designaddict Interiors. All rights reserved.</p>
             <p>Demo design and underlying code &copy; TRIVERSE SOLUTIONS LLP</p>
+          </div>
+          <div className="visitor-count">
+            <p>Visitor Count: <span>{visitorCount.toLocaleString()}</span></p>
           </div>
         </div>
       </div>
